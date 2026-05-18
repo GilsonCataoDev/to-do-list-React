@@ -1,36 +1,32 @@
-import React from 'React'
-import useState from 'react'
+import { useState } from 'react';
 
-const [tasks, setTask] = useState([])
-const [newTask, setNewTask] = useState("")
-export function App() {
-  function newtask() {
-    if (tasks.trim() !== "") {
-      setNewTask(t => [...t, newTask])
-      setNewTask("")
+
+function App() {
+  const [tasks, setTask] = useState([])
+  const [novaTarefa, setNovaTarefa] = useState('')
+
+  function AdicionarTarefa (){
+    if (novaTarefa.trim()) {
+    let tarefa = {id: Date.now(),
+      task:novaTarefa,
+      concluido: false
     }
+    setTask([...tasks, tarefa])
+    setNovaTarefa('')
   }
 
-  function deleteTask(id) {
-    const del = tasks.filter((e, i) => i !== id)
-    setTask(del)
   }
-
-
   return (
     <div>
-      <h1>To-do-list React</h1>
-      <input type="text" placeholder="Add new task" value={tasks} ></input>
-      <button className="btn-add" onClick={newtask()}> ADD </button>
-
-
-      <ul>
-      <button className="delete-button" onClick={() => deleteTask(id)}>Del</button>
-      </ul>
-
-
+      <h1>Todo List - React</h1>
+      <input type='text' placeholder="Digite a Tarefa" value={novaTarefa} onChange={(e) => setNovaTarefa(e.target.value) }></input>
+      <button onClick={AdicionarTarefa}></button>
+      {tasks.map((tarefa) =>
+      <li key={tarefa.id} >{tarefa.task}</li>
+      )}
     </div>
-
   )
 }
+
+export default App
 
